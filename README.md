@@ -48,7 +48,8 @@ Existing tools solve none of this in rupees, in your own language, without an ac
 
 ## 🔄 How it works
 
-```Freelancer                 Server                  Client
+```
+Freelancer                 Server                  Client
     |                        |                       |
     | 1. Bill in ₹           |                       |
     |----------------------->|                       |
