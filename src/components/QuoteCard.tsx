@@ -221,6 +221,7 @@ export function QuoteCard({
           ))}
         </div>
       </div>
+      <p className="mt-2 text-[12px] leading-relaxed text-muted">{t('quote.tokenHint')}</p>
 
       {status === 'loading' ? (
         <div className="mt-4" aria-busy="true" aria-label={t('quote.loadingAria')}>

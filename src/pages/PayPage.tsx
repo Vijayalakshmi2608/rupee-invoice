@@ -27,13 +27,40 @@ import { formatINR } from '../lib/money';
 import { useT } from '../lib/i18n';
 import { useBills } from '../lib/store';
 
+function DevnetHelp() {
+  const { t } = useT();
+  return (
+    <Card className="mt-4 border-[#bcdccf] bg-primary-soft p-4">
+      <h2 className="font-[family-name:var(--font-display)] text-[15px] font-bold text-primary-dark">
+        {t('pay.devnetHelpTitle')}
+      </h2>
+      <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[12.5px] leading-relaxed text-ink">
+        <li>{t('pay.devnetHelpInstall')}</li>
+        <li>{t('pay.devnetHelpNetwork')}</li>
+        <li>
+          {t('pay.devnetHelpFaucet')}{' '}
+          <a
+            href="https://faucet.solana.com"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="font-semibold text-primary-dark underline underline-offset-2"
+          >
+            faucet.solana.com
+          </a>
+        </li>
+        <li>{t('pay.devnetHelpPay')}</li>
+      </ol>
+    </Card>
+  );
+}
+
 function SamplePayView({ bill }: { bill: Bill }) {
   const { t } = useT();
   const [snapshot, setSnapshot] = useState<QuoteSnapshot | null>(null);
   const onQuote = useCallback((next: QuoteSnapshot) => setSnapshot(next), []);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6">
+    <div className="mx-auto max-w-2xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <Banner tone="warning" title={t('pay.testBannerTitle')}>
         {t('pay.testBannerBody')}
       </Banner>
@@ -49,6 +76,8 @@ function SamplePayView({ bill }: { bill: Bill }) {
       <p className="mt-1 text-[12.5px] text-muted">{t('pay.sampleNote')}</p>
 
       <BillPaper bill={bill} sample className="mt-3" />
+
+      <DevnetHelp />
 
       <QuoteCard
         paise={bill.totalPaise}
@@ -79,6 +108,8 @@ function SamplePayView({ bill }: { bill: Bill }) {
           {t('pay.createPayable')}
         </Link>
       </div>
+
+      <p className="mt-4 text-[11.5px] text-muted">{t('safety.notAdvice')}</p>
     </div>
   );
 }
@@ -328,7 +359,7 @@ function SignedBillView({ token }: { token: string }) {
 
   if (state === 'loading') {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-6" aria-busy="true">
+      <div className="mx-auto max-w-2xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]" aria-busy="true">
         <Banner tone="warning" title={t('pay.testBannerTitle')}>
           {t('pay.testBannerBody')}
         </Banner>
@@ -344,7 +375,7 @@ function SignedBillView({ token }: { token: string }) {
 
   if (state === 'error' || !bill) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-6">
+      <div className="mx-auto max-w-2xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <Banner tone="warning" title={t('pay.testBannerTitle')}>
           {t('pay.testBannerBody')}
         </Banner>
@@ -366,7 +397,7 @@ function SignedBillView({ token }: { token: string }) {
     verified?.status === 'exception';
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6">
+    <div className="mx-auto max-w-2xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <Banner tone="warning" title={t('pay.testBannerTitle')}>
         {t('pay.testBannerBody')}
       </Banner>
@@ -385,6 +416,8 @@ function SignedBillView({ token }: { token: string }) {
       </p>
 
       <BillPaper bill={viewBill} className="mt-3" />
+
+      <DevnetHelp />
 
       {quoteReady ? (
         <QuoteCard
