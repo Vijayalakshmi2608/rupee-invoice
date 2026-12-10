@@ -15,6 +15,23 @@ type Phase = 'idle' | 'signing' | 'checking' | 'confirmed' | 'error';
 const POLL_INTERVAL_MS = 4_000;
 const POLL_ATTEMPTS = 15;
 
+function friendlyWalletError(error: unknown, t: ReturnType<typeof useT>['t']): string {
+  const message = error instanceof Error ? error.message.toLowerCase() : '';
+  if (message.includes('user rejected') || message.includes('declined') || message.includes('denied')) {
+    return t('payWallet.signatureDeclined');
+  }
+  if (message.includes('insufficient') || message.includes('lamports')) {
+    return t('payWallet.insufficientFunds');
+  }
+  if (message.includes('network') || message.includes('chain') || message.includes('devnet')) {
+    return t('payWallet.wrongNetwork');
+  }
+  if (message.includes('rpc') || message.includes('fetch') || message.includes('timeout') || message.includes('blockhash')) {
+    return t('payWallet.rpcUnavailable');
+  }
+  return t('payWallet.walletFailed');
+}
+
 /**
  * Pay by signing a transfer in the connected wallet, then hand the result to the
  * server: the page never decides that the bill is paid, it only reports what
@@ -113,7 +130,7 @@ export function PayWithWallet({
       setMessage(
         error instanceof ApiError
           ? error.message
-          : t('payWallet.walletFailed'),
+          : friendlyWalletError(error, t),
       );
     }
   }

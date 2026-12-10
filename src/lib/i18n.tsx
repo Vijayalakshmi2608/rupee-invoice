@@ -34,7 +34,7 @@ export const en = {
   'safety.testNetwork': 'Test network, no real money',
   'safety.notAdvice': 'Not financial advice',
   'safety.devnetOnly': 'Devnet only. No real money moves through this app.',
-  'attribution.dataBy': 'Data by Coingecko API',
+  'attribution.dataBy': 'Data provided by Coingecko',
   'common.dismiss': 'Dismiss',
   'common.retry': 'Retry',
   'common.tryAgain': 'Try again',
@@ -79,7 +79,7 @@ export const en = {
   'landing.intro':
     'A single-page bill for student freelancers in India, and one link for the client to pay in SOL or devnet USDC. The rupee amount is quoted at a live rate, and the receipt shows exactly what the chain recorded.',
   'landing.createBill': 'Create a bill',
-  'landing.judgeDemo': 'Open the judge demo',
+  'landing.judgeDemo': 'Try the judge demo, no wallet needed',
   'landing.noSignup': 'No sign-up. Bills stay on your device.',
   'landing.sampleNote': 'A sample bill included with the judge demo.',
   'landing.stepsTitle': 'Three steps, one thread of truth',
@@ -235,6 +235,7 @@ export const en = {
     'This page never decides that a bill is paid. The server checks devnet and the signed quote.',
 
   'quote.payWith': 'Pay with',
+  'quote.tokenHint': 'SOL is the native coin; test USDC is a dollar-like test token. Both are devnet-only.',
   'quote.testUsdc': 'Test USDC',
   'quote.sol': 'SOL',
   'quote.loadingAria': 'Loading quote',
@@ -274,6 +275,10 @@ export const en = {
   'quote.offlineNote': 'Offline. The quote will refresh when the connection returns.',
 
   'payWallet.connectFirst': 'Connect a wallet first.',
+  'payWallet.wrongNetwork': 'Your wallet is on the wrong network. Switch it to Solana devnet, then connect again.',
+  'payWallet.insufficientFunds': 'Your wallet does not have enough test SOL for this payment and the network fee. Get free devnet SOL, then try again.',
+  'payWallet.signatureDeclined': 'The wallet signature was declined. Approve the transfer in your wallet, or try again when you are ready.',
+  'payWallet.rpcUnavailable': 'Solana devnet could not be reached. Check your connection and try again in a moment.',
   'payWallet.needQuote': 'Payments need a signed quote from the server.',
   'payWallet.quoteExpired': 'This quote expired. Refresh the rate before paying.',
   'payWallet.signing': 'Confirm in your wallet…',
@@ -296,6 +301,12 @@ export const en = {
   'qr.alt': 'Solana Pay QR for {amount} {token} to bill {number}',
   'qr.caption':
     'Scan with any Solana Pay wallet. It pays {amount} {token} to this bill’s reference.',
+
+  'pay.devnetHelpTitle': 'How to pay on devnet',
+  'pay.devnetHelpInstall': 'Install Phantom or Solflare, then connect it here or scan the QR.',
+  'pay.devnetHelpNetwork': 'Switch the wallet network to Solana devnet.',
+  'pay.devnetHelpFaucet': 'Get free test SOL from the Solana faucet.',
+  'pay.devnetHelpPay': 'Choose SOL or test USDC, review the amount, and approve the transfer.',
 
   'settings.eyebrow': 'Settings',
   'settings.title': 'Language, backup and about',
@@ -496,7 +507,7 @@ export const ta: Record<keyof typeof en, string> = {
   'safety.testNetwork': 'சோதனை நெட்வொர்க், உண்மையான பணம் இல்லை',
   'safety.notAdvice': 'இது நிதி ஆலோசனை அல்ல',
   'safety.devnetOnly': 'devnet மட்டும். இந்த ஆப்பில் உண்மையான பணம் செல்லாது.',
-  'attribution.dataBy': 'CoinGecko API தரவு',
+  'attribution.dataBy': 'Coingecko வழங்கும் தரவு',
   'common.dismiss': 'மூடிவிடு',
   'common.retry': 'மீண்டும் முயற்சி',
   'common.tryAgain': 'மீண்டும் முயற்சிக்கவும்',
@@ -541,7 +552,7 @@ export const ta: Record<keyof typeof en, string> = {
   'landing.intro':
     'இந்தியாவின் மாணவ ஃப்ரீலான்ஸர்களுக்கான ஒரு பக்க பில், வாடிக்கையாளர் SOL அல்லது devnet USDC-ல் செலுத்த ஒரே இணைப்பு. ரூபாய் தொகை நேரடி விலையில் ஒப்பிடப்படுகிறது; ரசீது சங்கிலி பதிவைச் சரியாகக் காட்டுகிறது.',
   'landing.createBill': 'பில் உருவாக்கு',
-  'landing.judgeDemo': 'நடுவர் டெமோவைத் திற',
+  'landing.judgeDemo': 'வாலெட் இல்லாமல் நடுவர் டெமோவை முயற்சி செய்',
   'landing.noSignup': 'பதிவு தேவையில்லை. பில்கள் உங்கள் சாதனத்திலேயே இருக்கும்.',
   'landing.sampleNote': 'நடுவர் டெமோவுடன் சேர்க்கப்பட்ட மாதிரி பில்.',
   'landing.stepsTitle': 'மூன்று படிகள், ஒரே உண்மை',
@@ -698,6 +709,7 @@ export const ta: Record<keyof typeof en, string> = {
     'பில் செலுத்தப்பட்டதா என்பதை இந்தப் பக்கம் முடிவு செய்யாது. சர்வர் devnet-ஐயும் கையொப்பமிட்ட விலையையும் சரிபார்க்கிறது.',
 
   'quote.payWith': 'எதில் செலுத்துவது',
+  'quote.tokenHint': 'SOL என்பது இயல்பான நாணயம்; test USDC டாலர் போன்ற சோதனை டோக்கன். இரண்டும் devnet-க்கு மட்டும்.',
   'quote.testUsdc': 'சோதனை USDC',
   'quote.sol': 'SOL',
   'quote.loadingAria': 'விலையை ஏற்றுகிறது',
@@ -737,6 +749,10 @@ export const ta: Record<keyof typeof en, string> = {
   'quote.offlineNote': 'ஆஃப்லைன். இணைப்பு திரும்பியதும் விலை புதுப்பிக்கப்படும்.',
 
   'payWallet.connectFirst': 'முதலில் வாலெட்டை இணைக்கவும்.',
+  'payWallet.wrongNetwork': 'உங்கள் வாலெட் தவறான நெட்வொர்க்கில் உள்ளது. Solana devnet-க்கு மாற்றி மீண்டும் இணைக்கவும்.',
+  'payWallet.insufficientFunds': 'இந்தப் பணத்திற்கும் நெட்வொர்க் கட்டணத்திற்கும் உங்கள் வாலெட்டில் போதுமான test SOL இல்லை. இலவச devnet SOL பெற்று மீண்டும் முயற்சிக்கவும்.',
+  'payWallet.signatureDeclined': 'வாலெட் கையொப்பத்தை மறுத்தது. வாலெட்டில் பரிமாற்றத்தை அனுமதிக்கவும் அல்லது தயாரானதும் மீண்டும் முயற்சிக்கவும்.',
+  'payWallet.rpcUnavailable': 'Solana devnet-ஐ அணுக முடியவில்லை. இணைப்பைச் சரிபார்த்து சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.',
   'payWallet.needQuote': 'பணத்திற்கு சர்வரின் கையொப்பமிட்ட விலை தேவை.',
   'payWallet.quoteExpired': 'இந்த விலை காலாவதியானது. செலுத்தும் முன் விலையைப் புதுப்பிக்கவும்.',
   'payWallet.signing': 'உங்கள் வாலெட்டில் உறுதிப்படுத்துங்கள்…',
@@ -759,6 +775,12 @@ export const ta: Record<keyof typeof en, string> = {
   'qr.alt': 'பில் {number}க்கு {amount} {token} செலுத்தும் Solana Pay QR',
   'qr.caption':
     'எந்த Solana Pay வாலெட்டிலும் ஸ்கேன் செய்யுங்கள். இது இந்த பில்லின் ரெஃபரன்ஸுக்கு {amount} {token} செலுத்தும்.',
+
+  'pay.devnetHelpTitle': 'devnet-ல் எப்படி செலுத்துவது',
+  'pay.devnetHelpInstall': 'Phantom அல்லது Solflare நிறுவி, இங்கே இணைக்கவும் அல்லது QR-ஐ ஸ்கேன் செய்யவும்.',
+  'pay.devnetHelpNetwork': 'வாலெட் நெட்வொர்க்கை Solana devnet-க்கு மாற்றவும்.',
+  'pay.devnetHelpFaucet': 'Solana faucet-ல் இலவச test SOL பெறவும்.',
+  'pay.devnetHelpPay': 'SOL அல்லது test USDC-ஐத் தேர்ந்தெடுத்து, தொகையைப் பார்த்து, பரிமாற்றத்தை அனுமதிக்கவும்.',
 
   'settings.eyebrow': 'அமைப்புகள்',
   'settings.title': 'மொழி, பேக்கப் மற்றும் பற்றி',
