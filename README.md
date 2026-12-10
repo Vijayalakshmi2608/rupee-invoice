@@ -48,20 +48,39 @@ Existing tools solve none of this in rupees, in your own language, without an ac
 
 ## 🔄 How it works
 
-```
-Freelancer                     Server                          Client
-    │  1. Bill in ₹                │                               │
-    ├─────────────────────────────▶│  2. Signs the bill (HMAC)     │
-    │◀──── signed pay link ────────┤                               │
-    │          3. Shares link on WhatsApp (English or தமிழ்)        │
-    │                              │◀──── 4. Opens link ───────────┤
-    │                              │  5. Live CoinGecko quote      │
-    │                              │     2-min countdown, signed   │
-    │                              ├──────────────────────────────▶│
-    │                              │◀── 6. Pays: wallet or QR ─────┤
-    │                              │  7. Reads Solana for the      │
-    │                              │     bill's unique reference   │
-    │◀──── ✅ Payment verified ────┤──── receipt + explorer link ─▶│
+```Freelancer                 Server                  Client
+    |                        |                       |
+    | 1. Bill in ₹           |                       |
+    |----------------------->|                       |
+    |                        |                       |
+    | 2. Signs the bill      |                       |
+    |    (HMAC)              |                       |
+    |<-----------------------|                       |
+    |    Signed pay link     |                       |
+    |                        |                       |
+    | 3. Shares link on WhatsApp (English or தமிழ்)  |
+    |----------------------------------------------->|
+    |                        |                       |
+    |                        |<----------------------|
+    |                        | 4. Opens link         |
+    |                        |                       |
+    |                        | 5. Live CoinGecko     |
+    |                        |    quote              |
+    |                        |    2-min countdown    |
+    |                        |    signed             |
+    |                        |---------------------->|
+    |                        |                       |
+    |                        |<----------------------|
+    |                        | 6. Pays: wallet or QR |
+    |                        |                       |
+    |                        | 7. Reads Solana for   |
+    |                        |    bill's unique      |
+    |                        |    reference          |
+    |                        |                       |
+    |<-----------------------|---------------------->|
+    |   ✓ Payment verified   | Receipt + Explorer   |
+    |                        | link                  |
+
 ```
 
 **The browser never sets a status and never chooses a rate.** Only the server can say Paid.
