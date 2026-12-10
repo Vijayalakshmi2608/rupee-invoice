@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f3;
+  --color-card: #ffffff;
+  --color-ink: #14231d;
+  --color-muted: #55655e;
+  --color-primary: #0f6b4f;
+  --color-primary-dark: #0b5340;
+  --color-primary-soft: #e8f1ed;
+  --color-gold: #e8a317;
+  --color-gold-soft: #fbf1dc;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeae8;
+  --color-line: #e5e0d5;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Mukta Malar", "Inter", ui-sans-serif, sans-serif;
+
+  --radius-paper: 12px;
+  --shadow-paper: 0 1px 2px rgba(20, 35, 29, 0.04), 0 10px 30px -18px rgba(20, 35, 29, 0.35);
+  --shadow-lift: 0 2px 4px rgba(20, 35, 29, 0.05), 0 18px 40px -24px rgba(20, 35, 29, 0.45);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #cfe6dd;
+  }
+
+  /* Tamil uses Mukta Malar; Latin inside the same run falls back to Inter. */
+  html[lang="ta"] body,
+  html[lang="ta"] button,
+  html[lang="ta"] input,
+  html[lang="ta"] select,
+  html[lang="ta"] textarea {
+    font-family: var(--font-tamil);
+  }
+
+  html[lang="ta"] h1,
+  html[lang="ta"] h2,
+  html[lang="ta"] h3,
+  html[lang="ta"] h4,
+  html[lang="ta"] .font-\[family-name\:\var\(--font-display\)\] {
+    font-family: var(--font-tamil);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+/* Money is always tabular so columns line up and digits do not jitter. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* A calm, slightly warm paper sheet: two very soft washes over the base colour. */
+.paper-bg {
+  background-image:
+    radial-gradient(900px 460px at 12% -8%, rgba(232, 163, 23, 0.09), transparent 70%),
+    radial-gradient(760px 420px at 92% 4%, rgba(15, 107, 79, 0.08), transparent 72%);
+  background-repeat: no-repeat;
+}
+
+/* Torn/perforated bottom edge for bill cards. */
+.perforated {
+  --notch: 10px;
+  -webkit-mask-image: radial-gradient(circle var(--notch) at var(--notch) 100%, transparent 98%, #000 100%);
+  mask-image: none;
+}
+
+.notch-row {
+  height: 12px;
+  background-image: radial-gradient(circle at 6px 12px, transparent 5px, var(--color-card) 5.5px);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.ledger-line {
+  background-image: linear-gradient(to right, var(--color-line) 0 6px, transparent 6px 12px);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f1ece1 25%, #f7f3ea 37%, #f1ece1 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Paid tick: one calm draw-in, no looping animation. */
+.tick-path {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: tick-draw 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Receipt printing: paper only, no app chrome. */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  article {
+    border-color: #c9c4b8;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
