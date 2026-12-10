@@ -1,249 +1,213 @@
-# Rupee Invoice
+<div align="center">
 
-**Bill in rupees. Get paid on Solana.**
+# 🧾 Rupee Invoice
 
-A rupee-first invoice for student freelancers in India. The freelancer writes a
-bill in ₹ and shares one link; the client pays in SOL or devnet test USDC; the
-server verifies the transaction on-chain before a bill can ever read as **Paid**.
+### Bill in rupees. Get paid on Solana. Know it's real.
 
-Built for the **CoinGecko × Superteam Long Tail** hackathon, Consumer Apps track.
-Everything runs on **Solana devnet** — test money only, no real payments.
+**The invoice tool for India's student freelancers, built on live CoinGecko data and verified on-chain, not on trust.**
 
----
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-open_app-0F6B4F?style=for-the-badge)](LIVE_LINK_HERE)
+[![Demo video](https://img.shields.io/badge/🎬_3--min_demo-watch-E8A317?style=for-the-badge&labelColor=14231D)](VIDEO_LINK_HERE)
 
-## Status
+![Solana](https://img.shields.io/badge/Solana-devnet-9945FF?style=flat-square&logo=solana&logoColor=white)
+![CoinGecko](https://img.shields.io/badge/Data_by-CoinGecko_API-8DC63F?style=flat-square&logo=coingecko&logoColor=white)
+![Track](https://img.shields.io/badge/Long_Tail-Consumer_Apps-0F6B4F?style=flat-square)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-190_passing-3DDC97?style=flat-square)
+![Languages](https://img.shields.io/badge/English_%2B_தமிழ்-every_screen-E8A317?style=flat-square)
+![No database](https://img.shields.io/badge/no_database-no_accounts-14231D?style=flat-square)
+![Secrets](https://img.shields.io/badge/secrets-server_only-B3261E?style=flat-square)
 
-| Area | Today |
-| --- | --- |
-| Landing, Dashboard, New bill, Settings | Working |
-| Bill storage | **IndexedDB** on the device, validated on read, one-time import of earlier localStorage bills |
-| Demo data | Five labelled sample bills, never written into real bills |
-| Wallet validation | Real 32-byte base58 check; rejects seed phrases and private keys |
-| CoinGecko proxy | `GET /api/quote` — allowlisted, 60-second cache, typed errors |
-| Live quote | Pay page, SOL / test USDC, 2-minute countdown, peg guard, signed quote bound to one bill |
-| Signed bill links | `POST /api/bills` signs the bill; `/pay/<token>` refuses a bad signature |
-| Wallet + QR | Wallet Standard connect, devnet transfer from the wallet, Solana Pay QR |
-| On-chain verification | `GET /api/payments` reads devnet for the bill’s reference; the browser never sets status |
-| Token Check | `GET /api/token-check` — CoinGecko price and top-pool liquidity for a mainnet mint, judged by the server against the $50,000 floor |
-| Receipts | `/receipt/<id>` and **Print receipt** render only a server-verified `chain` payment |
-| Value Since Paid | `GET /api/price-history` — the received tokens valued in ₹ at payment time and now, with a 7-day sparkline, on the receipt, in print, and on a paid dashboard row |
-| Volatility Shield | 24h and 7d SOL movement in ₹ on New bill; a 24h move past 5% suggests test USDC; an optional 0–3% price buffer is HMAC-signed into the bill and applied to the quote |
-| Language | English and Tamil across every screen, remembered per device and reflected in `<html lang>` |
-| Backup | Settings exports every real bill as JSON and restores a validated file; demo bills are never included |
+<img src="docs/screenshots/hero.png" alt="Rupee Invoice: a rupee bill, a live quote and a verified receipt" width="760" />
 
-## Stack
-
-- **React 19.3**, **TypeScript 5.9**, **Vite 8**, **Tailwind CSS 4.3** (v4 uses
-  the `@tailwindcss/vite` plugin and a CSS `@theme` block).
-- **Vercel**: static SPA output in `dist/`, API routes in `api/` on the Node
-  runtime, SPA fallback in `vercel.json`.
-- **Solana**: `@solana/kit` 8.6 with `@solana/pay` 1.2, Wallet Standard via
-  `@solana/kit-plugin-wallet`.
-- **CoinGecko Pro API** (`pro-api.coingecko.com/api/v3`, header
-  `x-cg-pro-api-key`) for INR rates, INR price history, the USDC peg check and
-  Solana onchain token/pool data for the Token Check.
-
-No database. No accounts.
-
-## How Solana is used
-
-- The receiving wallet is a public Solana address validated in the browser;
-  the app never requests a seed phrase or private key.
-- Wallet Standard connects a user's wallet for a devnet transfer, while the
-  Solana Pay QR contains the recipient, token amount and a unique reference.
-- The server reads devnet transactions for that reference and verifies the
-  recipient, token mint, amount, timing, duplicate count and transaction
-  status. Only a successful server-side verification can mark a bill paid.
-- Signed bill links and signed quotes bind the rupee amount, token choice and
-  reference together, so the browser cannot change what the server verifies.
-
-## Layout
-
-```
-api/          Vercel entry points (one per route + a JSON-404 catch-all)
-server/api/   the handlers: Request in, Response out (framework-free)
-server/_lib/  CoinGecko client, chain reader, signing, Node adapter
-shared/       shapes and maths shared by browser, server and tests
-src/          the React app
-tests/        unit + endpoint tests, plus gated live tests
-```
-
-Each handler is a plain `(Request, env) => Response` function. `api/*.ts` wraps
-it for Vercel, `vite.config.ts` mounts the same function in-process during
-development, and the tests call it directly — one implementation, three hosts.
-
-## Quick start
-
-```bash
-npm install
-cp .env.example .env.local     # then fill in the two values below
-npm run dev                    # http://localhost:3000 (UI + /api in one process)
-
-npm run check                  # typecheck (app + server) + tests + secret scan
-npm run build                  # typecheck + production build into dist/
-node scripts/smoke-local.mjs   # live end-to-end check against npm run dev
-```
-
-`npm run dev` serves both the app and the real API handlers, reading
-`.env.local`. No second process; the Vercel-compatible handlers run in the same dev server.
-
-> **Judge quick test**: open the live link below and choose **Judge demo** to
-> inspect the complete UI without a wallet. For the real payment path, create
-> a bill with a devnet wallet, open its signed link, and pay with devnet SOL or
-> test USDC; then use **Check devnet for payment** to see the server-verified
-> result.
->
-> - Live link: `[add deployed Vercel URL]`
-> - Demo video: `[add demo video URL]`
-> - Screenshots: `[add screenshots or folder link]`
-
-Turn on the pre-commit key scan once per clone:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-## Deploying to Vercel
-
-1. Import the repository in Vercel. The defaults from `vercel.json` apply:
-   build `npm run build`, output `dist/`.
-2. **Settings → Environment Variables** — add, for Production and Preview:
-   - `COINGECKO_API_KEY` — the CoinGecko Analyst key.
-   - `BILL_SIGNING_SECRET` — 32 random bytes, hex:
-     `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-   - `SOLANA_RPC_URL` — optional; a devnet RPC that accepts your region’s egress.
-3. Deploy. `api/` becomes serverless functions; `dist/` is served with an SPA
-   fallback, so `/pay/<token>` and `/receipt/<id>` load directly.
-
-Secrets are read only from the environment (`process.env`) inside `api/` and
-`server/`. They are never `VITE_`-prefixed, never in `dist/`, never logged.
-
-## The two money features
-
-### Value Since Paid
-
-`GET /api/price-history?asset=SOL|USDC&days=7` returns CoinGecko’s INR series
-(cached 60 seconds, shared by every screen in the browser too). For a verified
-payment the app shows:
-
-- **At payment** — the bill’s rupee value, including any signed buffer.
-- **Now** — what the received tokens are worth at the latest ₹ price.
-- **Change** — the difference and percentage, with a 7-day sparkline.
-
-It is labelled **Information only, not advice** everywhere it appears, is on the
-printed receipt, and says **Cannot verify** when history is missing rather than
-showing a made-up number.
-
-### Volatility Shield
-
-New bill shows SOL’s 24-hour and 7-day move in ₹. A 24-hour move beyond **5%**
-suggests billing in test USDC. The optional **price buffer** (0–3%, default 0)
-is signed into the bill (`bufferBps`) and applied by the server when it quotes,
-so it appears as its own line on the pay page and the receipt:
-
-```
-Bill amount            ₹18,500
-Price buffer (1.5%)       ₹277.50
-Quoted total           ₹18,777.50
-```
-
-The buffer cannot be edited in the link: changing it invalidates the HMAC, and a
-quote signed with a different buffer is rejected with `quote_mismatch`.
-
-## API
-
-| Route | Purpose |
-| --- | --- |
-| `GET /api/quote?bill=<token>&token=SOL\|USDC` | Quote from the **signed bill** (amount + buffer). `paise`+`ref` is the sample-bill form |
-| `POST /api/bills` | Validate, sign and return a bill plus its link token |
-| `GET /api/bill?token=…` | Return the bill once the HMAC verifies |
-| `GET /api/payments?token=…&quote=…` | The only source of `paid` / `unpaid` / `overdue` / `exception` |
-| `GET /api/token-check?mint=…` | Read-only price and top-pool liquidity for a mainnet mint |
-| `GET /api/price-history?asset=SOL\|USDC&days=7` | INR price history for Value Since Paid and the shield |
-
-Unknown `/api/*` paths answer a JSON 404 — never the app shell.
-
-### How a payment is decided
-
-`decidePayment` (in `server/_lib/chain.ts`) is pure and tested case by case.
-Only a single successful transfer that credits the bill wallet with at least the
-**signed** quote amount, on time, becomes `paid`. Everything else is an
-exception: `underpaid`, `wrong_token`, `wrong_recipient`, `late`, `duplicate`,
-`failed`, `unknown` (a transfer with no signed quote). A missing or tampered
-quote can only make the result stricter.
-
-## How the CoinGecko API is used
-
-All calls go through `server/_lib/coingecko.ts`; there is no other client.
-
-- **Allowlist.** One upstream host and an explicit path table:
-  `/simple/price`, `/coins/:id/market_chart` (only `solana` and `usd-coin`) and
-  `/onchain/networks/:network/tokens/:address`. Unknown paths throw before a
-  request is made, unknown query params are dropped, and the key only ever
-  travels in a header.
-- **Cache.** 60 seconds, per server process; responses report `meta.cached`.
-- **Quote maths** lives in `shared/quote.ts` and runs on the server only: the
-  browser sends a signed bill token and a token choice, never a rate or an
-  amount. Token amounts round **up** at 6 decimals.
-- **Errors.** `missing_key`, `invalid_key`, `rate_limited` (with
-  `retryAfterSeconds`), `upstream_error`, `upstream_timeout`,
-  `invalid_request`, `not_found`. The key is never echoed.
-- **Attribution.** CoinGecko-powered screens use the official wording **“Data
-  provided by Coingecko”**, linked to <https://www.coingecko.com/en/api>. It is
-  shown close to the displayed quote, Token Check result, Value Since Paid
-  figures, and volatility data. The same attribution appears in the site
-  footer, on receipts, in the print receipt layout, and in any shared receipt
-  preview that displays CoinGecko-derived data.
-
-## Testing
-
-```bash
-npm run check            # typecheck + tests + secret scan
-npm test                 # just the tests (live tests are gated by credentials)
-npm run typecheck        # tsc --noEmit, then tsc -p tsconfig.server.json
-```
-
-Covered: HMAC signing and tampering, quote maths, buffer maths, buffer and
-signature tamper rejection, history parsing, value-change maths, volatility
-thresholds, missing-data paths, the payment decision order, the backup format,
-the wallet validator and English/Tamil dictionary parity.
-
-Live tests run only when credentials are present:
-
-```bash
-COINGECKO_API_KEY=… npx vitest run tests/functions/coingecko.test.ts
-SOLANA_LIVE=1 npx vitest run tests/live
-```
-
-The local smoke script exercises the real endpoints end to end (create a bill,
-open it, quote it live, check devnet, tamper with link/quote, read history):
-
-```bash
-npm run dev
-node scripts/smoke-local.mjs
-```
-
-## Data and safety
-
-- Bills live in IndexedDB. Clearing site data deletes them — Settings exports
-  and restores a JSON backup for exactly this reason.
-- The browser never decides payment status and never computes a rate.
-- No seed phrase or private key is ever requested; pasted ones are rejected.
-- Every payment screen carries **Test network, no real money**, and the app is
-  **not financial advice**.
-- Token mints in `shared/tokens.ts` are covered by tests against Circle’s
-  official USDC address list.
-
-## References
-
-- CoinGecko authentication — <https://docs.coingecko.com/reference/authentication>
-- CoinGecko market chart — <https://docs.coingecko.com/reference/coins-id-market-chart>
-- CoinGecko token data by address — <https://docs.coingecko.com/reference/token-data-contract-address>
-- CoinGecko top pools — <https://docs.coingecko.com/reference/top-pools-contract-address>
-- Vercel functions — <https://vercel.com/docs/functions>
-- Circle USDC contract addresses — <https://developers.circle.com/stablecoins/usdc-contract-addresses>
-- Solana Pay SDK — <https://docs.solanapay.com>
+</div>
 
 ---
 
-Built during the CoinGecko × Superteam Long Tail hackathon (1–31 December 2026).
+## 💥 The problem nobody talks about
+
+A student in Chennai finishes a ₹18,500 project for a client abroad. Bank transfers are slow and costly. Crypto is fast, but it raises three questions that stop a first-timer cold:
+
+1. **"How much is that in SOL?"** The price moves every minute.
+2. **"Did they really pay me, and the right amount?"** Screenshots can be faked.
+3. **"What if the price drops before I cash out?"**
+
+Existing tools solve none of this in rupees, in your own language, without an account.
+
+## ✨ The idea
+
+**Rupee Invoice** turns a rupee bill into a payment link that is priced live, protected against tampering, and marked **Paid only after the blockchain proves it.**
+
+> The freelancer writes the bill in **₹**. The client pays in **SOL or test USDC**. The server reads Solana and decides. Nobody has to trust anybody.
+
+---
+
+## 🔄 How it works
+
+```
+Freelancer                     Server                          Client
+    │  1. Bill in ₹                │                               │
+    ├─────────────────────────────▶│  2. Signs the bill (HMAC)     │
+    │◀──── signed pay link ────────┤                               │
+    │          3. Shares link on WhatsApp (English or தமிழ்)        │
+    │                              │◀──── 4. Opens link ───────────┤
+    │                              │  5. Live CoinGecko quote      │
+    │                              │     2-min countdown, signed   │
+    │                              ├──────────────────────────────▶│
+    │                              │◀── 6. Pays: wallet or QR ─────┤
+    │                              │  7. Reads Solana for the      │
+    │                              │     bill's unique reference   │
+    │◀──── ✅ Payment verified ────┤──── receipt + explorer link ─▶│
+```
+
+**The browser never sets a status and never chooses a rate.** Only the server can say Paid.
+
+---
+
+## 🧰 Features
+
+### 🧾 Billing
+| | |
+| --- | --- |
+| **New bill** | Client, note, due date (default +14 days), line items with quantity and rate, total computed live in paise |
+| **Live bill preview** | The bill paper renders as you type |
+| **Wallet address check** | Real base58, 32-byte validation. Seed phrases, private keys and wrong lengths are each rejected with their own message |
+| **Signed bill links** | HMAC-signed. The client cannot change the amount or due date, and a changed link is refused |
+| **Dashboard** | Totals by status, search by client, number or note, copy link, empty and no-match states, a banner if storage is blocked |
+| **Demo mode** | Five labelled sample bills, never mixed with real data, never exported |
+| **Backup** | Export all real bills as JSON. Restore only a checked file; bad, foreign, wrong-version or empty files are refused with separate messages |
+
+### 💸 Payments
+| | |
+| --- | --- |
+| **Live quote** | SOL or devnet test USDC, priced from CoinGecko on the server |
+| **Quote safety** | 2-minute countdown, USDC peg guard, quote signed and bound to one bill |
+| **Two ways to pay** | Wallet Standard connect and sign, or a Solana Pay QR for phone wallets |
+| **On-chain verification** | `GET /api/payments` reads devnet for the bill's reference |
+| **Exceptions, never silent** | `underpaid` · `wrong_token` · `wrong_recipient` · `late` · `duplicate` · `failed` · `unknown` |
+| **Receipts** | Printable, only for a server-verified payment, with signature and explorer link |
+
+### 📈 The two money features
+| | |
+| --- | --- |
+| **Value Since Paid** | Value at payment vs. value now, change in ₹ and %, 7-day sparkline, on the receipt, in print and on paid dashboard rows. Shows "Cannot verify" if history is missing |
+| **Volatility Shield** | 24h and 7d SOL movement in ₹ while you bill. A 24h move past 5% suggests test USDC. An optional **0–3% buffer** is signed into the bill, applied by the server, and shown as its own line. Editing it breaks the signature |
+
+### 🔎 Token Check
+Read-only price and top-pool liquidity for any mainnet mint, judged by the server against a **$50,000** liquidity floor.
+
+---
+
+## 🛡️ Built to be hard to fool
+
+| Attack | What happens |
+| --- | --- |
+| Edit the amount in the link | Signature fails, link refused |
+| Edit the price buffer | Signature fails |
+| Reuse a quote on another bill | `quote_mismatch` |
+| Pay too little | `underpaid` exception, never Paid |
+| Pay the wrong token | `wrong_token` exception |
+| Pay twice | `duplicate` exception |
+| Pay after the due date | `late` exception, flagged for review |
+| Send a seed phrase as the wallet | Rejected with its own message |
+| Look for the API key in the browser | Not there. Secrets are server environment variables only |
+
+No sign-up. No accounts. No database. No seed phrase or private key is ever requested.
+
+---
+
+## 🦎 How CoinGecko API is used
+
+CoinGecko is not decoration. It **drives** the product.
+
+| Screen | CoinGecko data | Endpoint |
+| --- | --- | --- |
+| Pay page quote | INR price of SOL and USDC | `/simple/price` |
+| USDC peg guard | USDC price vs. $1 | `/simple/price` |
+| Value Since Paid, Volatility Shield | INR price history | `/coins/:id/market_chart` |
+| Token Check | Token price and top-pool liquidity | `/onchain/networks/:network/tokens/:address` |
+
+- One client, one explicit **allowlist**; unknown paths fail before any request.
+- **60-second cache**, deduped in-flight requests, typed errors (rate-limited, invalid key, upstream).
+- The key travels only in a **server-side header** and never reaches the browser.
+- **"Data by Coingecko API"** appears beside every quote and in every footer.
+
+## ◎ How Solana is used
+
+- **Wallet Standard** connect and sign (`@solana/kit`).
+- **Solana Pay** QR with a **unique reference** per bill (`@solana/pay`).
+- **Devnet transfers** in SOL and test USDC, with the bill's reference attached.
+- **Server-side verification** that reads the transaction and checks recipient, mint, amount and success before anything reads Paid.
+- Everything runs on **devnet**: test money only.
+
+---
+
+## 🧪 Judge quick test (3 minutes)
+
+1. Open the **[live app](LIVE_LINK_HERE)**.
+2. Click **Judge demo**: five labelled sample bills, no wallet needed.
+3. For a real flow: **New bill** → paste a devnet wallet address → copy the signed pay link.
+4. Open the link, choose SOL, see the live quote and countdown.
+5. Pay with a devnet wallet (free test SOL: faucet.solana.com) → watch **Payment verified** appear → open the receipt.
+6. Try editing one character of the link, and see it refused.
+
+## 📸 Screenshots
+
+| New bill | Pay page | Verified receipt | Dashboard |
+| --- | --- | --- | --- |
+| ![New bill](docs/screenshots/new-bill.png) | ![Pay](docs/screenshots/pay.png) | ![Receipt](docs/screenshots/receipt.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+---
+
+## 🚀 Run it yourself
+
+```bash
+npm ci
+cp .env.example .env.local     # fill in the values
+npm run dev                    # app + API on one server
+npm run check                  # typecheck + tests + secret scan
+```
+
+Environment variables (names only, set them in `.env.local` or Vercel):
+
+| Name | Purpose |
+| --- | --- |
+| `COINGECKO_API_KEY` | CoinGecko Pro (Analyst) key, server only |
+| `BILL_SIGNING_SECRET` | 32 random bytes, hex, signs bills and quotes |
+| `SOLANA_RPC_URL` | Optional devnet RPC |
+
+**Deploy on Vercel:** import the repo, add the variables, deploy. Static app in `dist/`, API routes in `api/`.
+
+## ✅ Quality
+
+- **190 unit and endpoint tests**, a gated live test set, and a 17-check live smoke script
+- English and Tamil dictionaries tested for parity
+- Layouts checked at 360px and 1280px, with keyboard focus and contrast fixed
+- Route-level code splitting, request aborts, unused dependencies removed
+- Pre-commit **secret scan**
+
+## 🏗️ What was built from 1 December
+
+Everything in this repository was built during the CoinGecko × Superteam Long Tail hackathon (1–31 December 2026): the signed bill and quote system, the on-chain payment decision engine, Value Since Paid, Volatility Shield, Token Check, the bilingual interface and the test suite.
+
+## ⚠️ Honest limits
+
+- Devnet only: no real payments.
+- Bills live in this browser's IndexedDB; clearing site data deletes them, so use Backup.
+- Anyone with a pay link can see that bill.
+- The free public devnet RPC can rate-limit; set `SOLANA_RPC_URL` if it does.
+- Not financial advice.
+
+---
+
+<div align="center">
+
+**Rupee Invoice** · bill in ₹ · priced live · verified on-chain · in English and தமிழ்
+
+*Data by Coingecko API*
+
+</div>
