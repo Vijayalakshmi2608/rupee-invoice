@@ -1,0 +1,9 @@
+#!/bin/sh
+# Block commits that contain keys. Enable with:
+#   git config core.hooksPath .githooks
+set -e
+
+if ! node scripts/scan-secrets.mjs; then
+  echo "pre-commit: secret scan failed, commit blocked." >&2
+  exit 1
+fi
