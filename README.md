@@ -188,8 +188,12 @@ All calls go through `server/_lib/coingecko.ts`; there is no other client.
 - **Errors.** `missing_key`, `invalid_key`, `rate_limited` (with
   `retryAfterSeconds`), `upstream_error`, `upstream_timeout`,
   `invalid_request`, `not_found`. The key is never echoed.
-- **Attribution.** “Data by Coingecko API” sits beside every quote and in the
-  footer of every screen.
+- **Attribution.** CoinGecko-powered screens use the official wording **“Data
+  provided by Coingecko”**, linked to <https://www.coingecko.com/en/api>. It is
+  shown close to the displayed quote, Token Check result, Value Since Paid
+  figures, and volatility data. The same attribution appears in the site
+  footer, on receipts, in the print receipt layout, and in any shared receipt
+  preview that displays CoinGecko-derived data.
 
 ## Testing
 
