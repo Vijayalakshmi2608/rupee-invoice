@@ -1,12 +1,12 @@
-import { ChainUnavailableError, SolanaChainReader, decidePayment } from '../_lib/chain';
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
+import { ChainUnavailableError, SolanaChainReader, decidePayment } from '../_lib/chain.js';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
 import {
   SigningNotConfiguredError,
   signingSecret,
   verifyBill,
   verifyQuote,
-} from '../_lib/signing';
+} from '../_lib/signing.js';
 
 /**
  * GET /api/payments?token=<bill token>&quote=<signed quote>

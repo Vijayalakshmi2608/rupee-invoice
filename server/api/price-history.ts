@@ -1,8 +1,8 @@
-import { HISTORY_DAYS } from '../../shared/history';
-import type { HistoryAsset, PriceHistory } from '../../shared/history';
-import { CoinGeckoError, getHistory } from '../_lib/coingecko';
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
+import { HISTORY_DAYS } from '../../shared/history.js';
+import type { HistoryAsset, PriceHistory } from '../../shared/history.js';
+import { CoinGeckoError, getHistory } from '../_lib/coingecko.js';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
 
 /**
  * GET /api/price-history?asset=SOL|USDC&days=7

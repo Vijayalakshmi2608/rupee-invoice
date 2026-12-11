@@ -1,4 +1,4 @@
-import type { ServerEnv } from './env';
+import type { ServerEnv } from './env.js';
 
 /**
  * Read the three secrets from the process environment.

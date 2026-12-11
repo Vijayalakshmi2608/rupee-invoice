@@ -1,5 +1,5 @@
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse } from '../_lib/json';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse } from '../_lib/json.js';
 
 /**
  * Unknown /api paths must answer as JSON, never as the SPA's HTML shell, and

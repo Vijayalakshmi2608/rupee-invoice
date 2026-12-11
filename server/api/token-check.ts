@@ -1,12 +1,12 @@
-import { base58Decode } from '../../shared/base58';
+import { base58Decode } from '../../shared/base58.js';
 import {
   MIN_TOP_POOL_USD,
   decideTokenCheck,
-} from '../../shared/token-check';
-import type { TokenCheckReport } from '../../shared/token-check';
-import { CoinGeckoError, getTokenCheck } from '../_lib/coingecko';
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
+} from '../../shared/token-check.js';
+import type { TokenCheckReport } from '../../shared/token-check.js';
+import { CoinGeckoError, getTokenCheck } from '../_lib/coingecko.js';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
 
 /**
  * GET /api/token-check?mint=<Solana mainnet mint>

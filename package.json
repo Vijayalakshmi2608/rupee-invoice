@@ -13,7 +13,8 @@
     "typecheck:app": "tsc --noEmit",
     "typecheck:server": "tsc -p tsconfig.server.json",
     "test": "vitest run",
-    "check": "npm run typecheck && npm test && npm run scan:secrets",
+    "check": "npm run typecheck && npm test && npm run scan:imports && npm run scan:secrets",
+    "scan:imports": "node scripts/check-server-imports.mjs",
     "scan:secrets": "node scripts/scan-secrets.mjs"
   },
   "dependencies": {

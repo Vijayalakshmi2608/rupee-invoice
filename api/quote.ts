@@ -1,5 +1,5 @@
-import { createNodeHandler } from '../server/_lib/node-adapter';
-import { envFromProcess } from '../server/_lib/env-node';
-import { onRequestGet } from '../server/api/quote';
+import { createNodeHandler } from '../server/_lib/node-adapter.js';
+import { envFromProcess } from '../server/_lib/env-node.js';
+import { onRequestGet } from '../server/api/quote.js';
 
 export default createNodeHandler(onRequestGet, envFromProcess);

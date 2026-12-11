@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { ServerEnv } from './env';
-import type { ApiHandler } from './handler';
+import type { ServerEnv } from './env.js';
+import type { ApiHandler } from './handler.js';
 
 /**
  * The one place a Web `Request`/`Response` meets Node's `req`/`res`.

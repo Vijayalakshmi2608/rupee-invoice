@@ -1,4 +1,4 @@
-import type { ServerEnv } from './env';
+import type { ServerEnv } from './env.js';
 
 /**
  * Every API route is a plain function of a Web `Request` and the server

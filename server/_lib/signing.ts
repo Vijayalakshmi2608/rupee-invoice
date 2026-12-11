@@ -1,8 +1,8 @@
-import { readBillPayload } from '../../shared/bill';
-import type { BillPayload } from '../../shared/bill';
-import { readQuotePayload } from '../../shared/quote';
-import type { QuotePayload } from '../../shared/quote';
-import { signToken, verifyToken } from '../../shared/hmac';
+import { readBillPayload } from '../../shared/bill.js';
+import type { BillPayload } from '../../shared/bill.js';
+import { readQuotePayload } from '../../shared/quote.js';
+import type { QuotePayload } from '../../shared/quote.js';
+import { signToken, verifyToken } from '../../shared/hmac.js';
 
 export class SigningNotConfiguredError extends Error {
   constructor() {

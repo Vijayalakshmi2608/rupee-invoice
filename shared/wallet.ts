@@ -1,4 +1,4 @@
-import { base58Decode, looksBase58 } from './base58';
+import { base58Decode, looksBase58 } from './base58.js';
 
 export type WalletCheck =
   | { ok: true; address: string }

@@ -1,8 +1,8 @@
 import { address, createSolanaRpc } from '@solana/kit';
 import type { Signature } from '@solana/kit';
-import type { QuoteToken } from '../../shared/quote';
-import { baseUnitsToAmount } from '../../shared/quote';
-import { DEFAULT_DEVNET_RPC, USDC_DEVNET_MINT } from '../../shared/tokens';
+import type { QuoteToken } from '../../shared/quote.js';
+import { baseUnitsToAmount } from '../../shared/quote.js';
+import { DEFAULT_DEVNET_RPC, USDC_DEVNET_MINT } from '../../shared/tokens.js';
 
 /**
  * Reading the chain is deliberately separated from deciding what the chain

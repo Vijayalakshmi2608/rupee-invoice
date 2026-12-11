@@ -1,6 +1,6 @@
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
-import { SigningNotConfiguredError, signingSecret, verifyBill } from '../_lib/signing';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
+import { SigningNotConfiguredError, signingSecret, verifyBill } from '../_lib/signing.js';
 
 /**
  * GET /api/bill?token=…

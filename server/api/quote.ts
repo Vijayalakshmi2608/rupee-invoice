@@ -3,18 +3,18 @@ import {
   computeQuote,
   MAX_BILL_PAISE,
   QUOTE_TTL_SECONDS,
-} from '../../shared/quote';
-import type { QuotePayload, QuoteToken } from '../../shared/quote';
-import { base58Decode } from '../../shared/base58';
-import { CoinGeckoError, getRates } from '../_lib/coingecko';
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
+} from '../../shared/quote.js';
+import type { QuotePayload, QuoteToken } from '../../shared/quote.js';
+import { base58Decode } from '../../shared/base58.js';
+import { CoinGeckoError, getRates } from '../_lib/coingecko.js';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
 import {
   SigningNotConfiguredError,
   signQuote,
   signingSecret,
   verifyBill,
-} from '../_lib/signing';
+} from '../_lib/signing.js';
 
 /**
  * GET /api/quote?bill=<signed bill token>&token=USDC

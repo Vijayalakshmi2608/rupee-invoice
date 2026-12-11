@@ -1,10 +1,10 @@
-import { parseBillDraft } from '../../shared/bill';
-import type { BillPayload } from '../../shared/bill';
-import { randomBase58 } from '../../shared/base58';
-import { validateWalletAddress, walletErrorMessage } from '../../shared/wallet';
-import type { ApiHandler } from '../_lib/handler';
-import { errorResponse, jsonResponse } from '../_lib/json';
-import { SigningNotConfiguredError, signBill, signingSecret } from '../_lib/signing';
+import { parseBillDraft } from '../../shared/bill.js';
+import type { BillPayload } from '../../shared/bill.js';
+import { randomBase58 } from '../../shared/base58.js';
+import { validateWalletAddress, walletErrorMessage } from '../../shared/wallet.js';
+import type { ApiHandler } from '../_lib/handler.js';
+import { errorResponse, jsonResponse } from '../_lib/json.js';
+import { SigningNotConfiguredError, signBill, signingSecret } from '../_lib/signing.js';
 
 const MAX_BODY_BYTES = 20_000;
 

@@ -1,4 +1,4 @@
-import { base64UrlDecode, base64UrlEncode, base64UrlDecodeText } from './codec';
+import { base64UrlDecode, base64UrlEncode, base64UrlDecodeText } from './codec.js';
 
 /**
  * HMAC-SHA256 signing with Web Crypto: identical code in the Pages Function,

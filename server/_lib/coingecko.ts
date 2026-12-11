@@ -1,7 +1,7 @@
-import { HISTORY_DAYS, parseMarketChart } from '../../shared/history';
-import type { HistoryAsset, PricePoint } from '../../shared/history';
-import type { QuoteErrorCode, TokenRates } from '../../shared/quote';
-import type { TokenCheckPool, TokenCheckToken } from '../../shared/token-check';
+import { HISTORY_DAYS, parseMarketChart } from '../../shared/history.js';
+import type { HistoryAsset, PricePoint } from '../../shared/history.js';
+import type { QuoteErrorCode, TokenRates } from '../../shared/quote.js';
+import type { TokenCheckPool, TokenCheckToken } from '../../shared/token-check.js';
 
 /**
  * The only CoinGecko client the app has.
