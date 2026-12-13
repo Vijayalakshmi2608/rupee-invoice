@@ -4,13 +4,13 @@
 
 ### Bill in rupees. Get paid on Solana. Know it's real.
 
-**The invoice tool for India's student freelancers, built on live CoinGecko data and verified on-chain, not on trust.**
+**The invoice tool for India's student freelancers, priced live with CoinGecko data and verified on-chain, not on trust.**
 
-[![Live demo](https://img.shields.io/badge/▶_Live_demo-open_app-0F6B4F?style=for-the-badge)](LIVE_LINK_HERE)
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-rupee--invoice.vercel.app-0F6B4F?style=for-the-badge)](https://rupee-invoice.vercel.app)
 [![Demo video](https://img.shields.io/badge/🎬_3--min_demo-watch-E8A317?style=for-the-badge&labelColor=14231D)](VIDEO_LINK_HERE)
 
 ![Solana](https://img.shields.io/badge/Solana-devnet-9945FF?style=flat-square&logo=solana&logoColor=white)
-![CoinGecko](https://img.shields.io/badge/Data_by-CoinGecko_API-8DC63F?style=flat-square&logo=coingecko&logoColor=white)
+[![Data provided by Coingecko](https://img.shields.io/badge/Data_provided_by-Coingecko-8DC63F?style=flat-square)](https://www.coingecko.com/)
 ![Track](https://img.shields.io/badge/Long_Tail-Consumer_Apps-0F6B4F?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -22,7 +22,9 @@
 ![No database](https://img.shields.io/badge/no_database-no_accounts-14231D?style=flat-square)
 ![Secrets](https://img.shields.io/badge/secrets-server_only-B3261E?style=flat-square)
 
-<img src="docs/screenshots/hero.png" alt="Rupee Invoice: a rupee bill, a live quote and a verified receipt" width="760" />
+<img src="docs/screenshots/dashboard-paid.png" alt="Rupee Invoice dashboard showing a ₹2,000 bill verified as Paid on Solana devnet, with Value Since Paid" width="820" />
+
+<sub>A real devnet payment, verified by the server. The Value Since Paid card shows ₹2,000 at payment against ₹1,986.23 now.</sub>
 
 </div>
 
@@ -43,6 +45,8 @@ Existing tools solve none of this in rupees, in your own language, without an ac
 **Rupee Invoice** turns a rupee bill into a payment link that is priced live, protected against tampering, and marked **Paid only after the blockchain proves it.**
 
 > The freelancer writes the bill in **₹**. The client pays in **SOL or test USDC**. The server reads Solana and decides. Nobody has to trust anybody.
+
+It is the "pay with any token, price in your own currency" idea from the track brief, built for a user nobody serves yet: a student freelancer in India, working in English or Tamil.
 
 ---
 
@@ -79,12 +83,25 @@ Freelancer                 Server                  Client
     |                        |    reference          |
     |                        |                       |
     |<-----------------------|---------------------->|
-    |   ✓ Payment verified   | Receipt + Explorer   |
+    |   ✓ Payment verified   | Receipt + Explorer    |
     |                        | link                  |
-
 ```
 
 **The browser never sets a status and never chooses a rate.** Only the server can say Paid.
+
+---
+
+## 📸 Screenshots
+
+| Write a bill in rupees | Verified and tracked |
+| --- | --- |
+| ![New bill: client, line items, wallet check, live preview](docs/screenshots/new-bill.png) | ![Dashboard: ₹2,000 bill marked Paid with Value Since Paid](docs/screenshots/dashboard-paid.png) |
+| **A live preview as you type, a Solana wallet check, and a signed link when you save.** | **Totals by status. Paid comes from the devnet chain, never from the browser.** |
+
+| தமிழ் on every screen | Your data stays with you |
+| --- | --- |
+| ![Dashboard in Tamil](docs/screenshots/dashboard-tamil.png) | ![Settings: language, backup and restore](docs/screenshots/settings-backup.png) |
+| **The whole app switches between English and Tamil, remembered per device.** | **No account. Export and restore your bills as a checked JSON file.** |
 
 ---
 
@@ -140,9 +157,9 @@ No sign-up. No accounts. No database. No seed phrase or private key is ever requ
 
 ---
 
-## 🦎 How CoinGecko API is used
+## 🦎 How Coingecko API is used
 
-CoinGecko is not decoration. It **drives** the product.
+CoinGecko data **drives** the product. Without it there is no quote, no volatility reading, no value tracking and no token check.
 
 | Screen | CoinGecko data | Endpoint |
 | --- | --- | --- |
@@ -154,7 +171,8 @@ CoinGecko is not decoration. It **drives** the product.
 - One client, one explicit **allowlist**; unknown paths fail before any request.
 - **60-second cache**, deduped in-flight requests, typed errors (rate-limited, invalid key, upstream).
 - The key travels only in a **server-side header** and never reaches the browser.
-- **"Data by Coingecko API"** appears beside every quote and in every footer.
+
+**Attribution** follows [CoinGecko's attribution guide](https://brand.coingecko.com/resources/attribution-guide). "Data provided by [Coingecko](https://www.coingecko.com/)" appears next to the quote and the price history, and in the footer. This project is not endorsed by or partnered with Coingecko.
 
 ## ◎ How Solana is used
 
@@ -168,18 +186,14 @@ CoinGecko is not decoration. It **drives** the product.
 
 ## 🧪 Judge quick test (3 minutes)
 
-1. Open the **[live app](LIVE_LINK_HERE)**.
+1. Open the **[live app](https://rupee-invoice.vercel.app)**.
 2. Click **Judge demo**: five labelled sample bills, no wallet needed.
 3. For a real flow: **New bill** → paste a devnet wallet address → copy the signed pay link.
-4. Open the link, choose SOL, see the live quote and countdown.
-5. Pay with a devnet wallet (free test SOL: faucet.solana.com) → watch **Payment verified** appear → open the receipt.
+4. Open the link, choose SOL, see the live quote and countdown. The page explains how to get free test SOL.
+5. Pay with a devnet wallet (free test SOL: [faucet.solana.com](https://faucet.solana.com/)) → watch **Payment verified** appear → open the receipt.
 6. Try editing one character of the link, and see it refused.
 
-## 📸 Screenshots
-
-| New bill | Pay page | Verified receipt | Dashboard |
-| --- | --- | --- | --- |
-| ![New bill](docs/screenshots/new-bill.png) | ![Pay](docs/screenshots/pay.png) | ![Receipt](docs/screenshots/receipt.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+**Tested end to end:** a ₹2,000 test bill was paid on Solana devnet and verified by the server (see the dashboard screenshot above).
 
 ---
 
@@ -200,11 +214,17 @@ Environment variables (names only, set them in `.env.local` or Vercel):
 | `BILL_SIGNING_SECRET` | 32 random bytes, hex, signs bills and quotes |
 | `SOLANA_RPC_URL` | Optional devnet RPC |
 
-**Deploy on Vercel:** import the repo, add the variables, deploy. Static app in `dist/`, API routes in `api/`.
+Generate the signing secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+**Deploy on Vercel:** import the repo, add the variables, deploy. Static app in `dist/`, API routes in `api/`. Redeploy after changing a variable.
 
 ## ✅ Quality
 
-- **190 unit and endpoint tests**, a gated live test set, and a 17-check live smoke script
+- **190 unit and endpoint tests**, a gated live test set, and a live smoke script
 - English and Tamil dictionaries tested for parity
 - Layouts checked at 360px and 1280px, with keyboard focus and contrast fixed
 - Route-level code splitting, request aborts, unused dependencies removed
@@ -228,6 +248,6 @@ Everything in this repository was built during the CoinGecko × Superteam Long T
 
 **Rupee Invoice** · bill in ₹ · priced live · verified on-chain · in English and தமிழ்
 
-*Data by Coingecko API*
+Data provided by [Coingecko](https://www.coingecko.com/)
 
 </div>
